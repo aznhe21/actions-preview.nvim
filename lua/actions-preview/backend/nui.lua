@@ -46,7 +46,11 @@ function M.select(config, actions)
 
   local lines = {}
   for idx, action in ipairs(actions) do
-    table.insert(lines, Menu.item(action:title(), { index = idx, action = action }))
+    local title = action:title()
+    if config.number_keys and idx <= 9 then
+      title = ("%d. %s"):format(idx, title)
+    end
+    table.insert(lines, Menu.item(title, { index = idx, action = action }))
   end
 
   nui_select = Menu(
@@ -113,6 +117,15 @@ function M.select(config, actions)
     }, { dir = config.dir })
   )
   nui_layout:mount()
+
+  if config.number_keys then
+    for idx = 1, math.min(#actions, 9) do
+      nui_select:map("n", tostring(idx), function()
+        cleanup()
+        actions[idx]:apply()
+      end, { noremap = true, nowait = true })
+    end
+  end
 end
 
 return M

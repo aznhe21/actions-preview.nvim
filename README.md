@@ -78,6 +78,8 @@ require("actions-preview").setup {
     dir = "col",
     -- keymap for selection component: https://github.com/MunifTanjim/nui.nvim/tree/main/lua/nui/menu#keymap
     keymap = nil,
+    -- Show numbers and press 1–9 to apply one of the first nine actions immediately.
+    number_keys = false,
     -- options for nui Layout component: https://github.com/MunifTanjim/nui.nvim/tree/main/lua/nui/layout
     layout = {
       position = "50%",

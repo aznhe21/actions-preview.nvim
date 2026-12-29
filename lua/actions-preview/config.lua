@@ -4,6 +4,7 @@ local default_config = {
   nui = {
     dir = "col",
     keymap = nil,
+    number_keys = false,
     layout = {
       position = "50%",
       size = {
